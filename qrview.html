@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Viewer</title>
+    <link rel="stylesheet" href="qrview.css">
+    <script src="qrview.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Your QR Code</h1>
+        <div id="qrcode"></div>
+        <div id="info" class="info"></div>
+        <button id="download">Download QR Code</button>
+        <button class="back" onclick="window.close()">Close</button>
+    </div>
+</body>
+</html>

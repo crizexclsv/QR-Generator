@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+    <link rel="stylesheet" href="qrcodegenerator.css">
+    <script src="qrcodegenerator.js" defer></script>
+</head>
+    <body>
+    <div class="container">
+        <h1>Auto QR Code Generator</h1>
+        <form id="qrForm">
+<label for="student_id">Student ID:</label>
+<input type="text" id="student_id" placeholder="e.g.,  2400012345" required>
+
+            <label for="name">Name:</label>
+            <input type="text" id="name" placeholder="e.g., Mama Coco S. Dela Cruz" required>
+
+            <label for="grade">Grade:</label>
+            <input type="text" id="grade" placeholder="e.g., 11" required>
+
+            <label for="strand">Strand:</label>
+            <input type="text" id="strand" placeholder="e.g., ICT / STEM / ABM / HUMMS / GAS" required>
+
+            <button type="submit">Generate QR Code</button>
+        </form>
+    </div>
+</body>
+</html>
