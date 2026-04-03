@@ -20,8 +20,17 @@
         h1 {
             color: #333;
         }
-        #qrcode {
-            margin: 20px 0;
+
+        h3 {
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+#qrcode {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0px 0;
         }
         .info {
             background-color: #e7f3ff;
