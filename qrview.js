@@ -32,7 +32,6 @@ window.addEventListener('DOMContentLoaded', () => {
 function getQRDataUrl() {
   const canvas = qrContainer.querySelector('canvas');
   const img    = qrContainer.querySelector('img');
-
   if (canvas) {
     const offscreen = document.createElement('canvas');
     offscreen.width  = canvas.width;
@@ -40,9 +39,50 @@ function getQRDataUrl() {
     offscreen.getContext('2d').drawImage(canvas, 0, 0);
     return offscreen.toDataURL('image/png');
   } else if (img && img.src) {
-    return img.src; // already a data URL from local qrcode.js
+    return img.src;
   }
   return null;
+}
+
+function dataUrlToBlob(dataUrl) {
+  const byteString = atob(dataUrl.split(',')[1]);
+  const mimeString = dataUrl.split(',')[0].split(':')[1].split(';')[0];
+  const ab = new ArrayBuffer(byteString.length);
+  const ia = new Uint8Array(ab);
+  for (let i = 0; i < byteString.length; i++) {
+    ia[i] = byteString.charCodeAt(i);
+  }
+  return new Blob([ab], { type: mimeString });
+}
+
+function showIOSModal(dataUrl) {
+  // ✅ iOS: show image overlay on same page — user holds to save
+  const overlay = document.createElement('div');
+  overlay.id = 'ios-overlay';
+  overlay.style.cssText = `
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 9999; padding: 24px; box-sizing: border-box;
+  `;
+
+  overlay.innerHTML = `
+    <img src="${dataUrl}" style="width:280px;height:280px;border-radius:12px;"/>
+    <p style="color:#fff;font-size:16px;text-align:center;margin-top:20px;line-height:1.6">
+      <strong>Press and hold</strong> the image above,<br>then tap <strong>"Save to Photos"</strong>
+    </p>
+    <button id="close-overlay" style="
+      margin-top: 20px; padding: 12px 32px;
+      background: #fff; color: #333;
+      border: none; border-radius: 8px;
+      font-size: 16px; cursor: pointer;
+    ">Close</button>
+  `;
+
+  document.body.appendChild(overlay);
+  document.getElementById('close-overlay').addEventListener('click', () => {
+    document.body.removeChild(overlay);
+  });
 }
 
 function downloadQR() {
@@ -54,56 +94,26 @@ function downloadQR() {
       return;
     }
 
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-    if (isMobile) {
-      // ✅ Mobile: open image in new tab — user long-presses to save
-      const win = window.open('', '_blank');
-      win.document.write(`
-        <!DOCTYPE html>
-        <html>
-        <head>
-          <meta name="viewport" content="width=device-width, initial-scale=1">
-          <title>Save QR Code</title>
-          <style>
-            body {
-              margin: 0;
-              display: flex;
-              flex-direction: column;
-              align-items: center;
-              justify-content: center;
-              min-height: 100vh;
-              background: #f5f5f5;
-              font-family: Arial, sans-serif;
-              padding: 20px;
-              box-sizing: border-box;
-            }
-            img { width: 300px; height: 300px; border: 1px solid #ccc; }
-            p {
-              margin-top: 20px;
-              font-size: 16px;
-              color: #333;
-              text-align: center;
-            }
-          </style>
-        </head>
-        <body>
-          <img src="${dataUrl}" alt="QR Code"/>
-          <p>Press and hold the image,<br>then tap <strong>"Save Image"</strong></p>
-        </body>
-        </html>
-      `);
-      win.document.close();
+    if (isIOS) {
+      // ✅ iOS Safari — show modal overlay with save instructions
+      showIOSModal(dataUrl);
 
     } else {
-      // ✅ Desktop: normal download
+      // ✅ Android Chrome + Desktop — blob URL download
+      const blob = dataUrlToBlob(dataUrl);
+      const blobUrl = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href     = dataUrl;
+      a.href = blobUrl;
       a.download = `QR_${student_id || 'student'}.png`;
       a.style.display = 'none';
       document.body.appendChild(a);
       a.click();
-      setTimeout(() => document.body.removeChild(a), 500);
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(blobUrl);
+      }, 3000);
     }
 
   }, 300);
