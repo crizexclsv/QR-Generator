@@ -29,46 +29,82 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('download').addEventListener('click', downloadQR);
 });
 
-function downloadQR() {
-  setTimeout(() => {
-    const canvas = qrContainer.querySelector('canvas');
-    const img    = qrContainer.querySelector('img');
+function getQRDataUrl() {
+  const canvas = qrContainer.querySelector('canvas');
+  const img    = qrContainer.querySelector('img');
 
-    if (canvas) {
-      const offscreen = document.createElement('canvas');
-      offscreen.width  = canvas.width;
-      offscreen.height = canvas.height;
-      offscreen.getContext('2d').drawImage(canvas, 0, 0);
-      triggerDownload(offscreen.toDataURL('image/png'), `QR_${student_id || 'student'}.png`);
-
-    } else if (img && img.src) {
-      const offscreen = document.createElement('canvas');
-      offscreen.width  = 300;
-      offscreen.height = 300;
-      const ctx = offscreen.getContext('2d');
-
-      const tempImg = new Image();
-      tempImg.crossOrigin = 'anonymous';
-      tempImg.onload = () => {
-        ctx.drawImage(tempImg, 0, 0, 300, 300);
-        triggerDownload(offscreen.toDataURL('image/png'), `QR_${student_id || 'student'}.png`);
-      };
-      tempImg.onerror = () => alert('Download failed.');
-      tempImg.src = img.src;
-
-    } else {
-      alert('QR code not ready yet. Please wait and try again.');
-    }
-  }, 300);
+  if (canvas) {
+    const offscreen = document.createElement('canvas');
+    offscreen.width  = canvas.width;
+    offscreen.height = canvas.height;
+    offscreen.getContext('2d').drawImage(canvas, 0, 0);
+    return offscreen.toDataURL('image/png');
+  } else if (img && img.src) {
+    return img.src; // already a data URL from local qrcode.js
+  }
+  return null;
 }
 
-//  One trigger Download only
-function triggerDownload(dataUrl, filename) {
-  const a = document.createElement('a');
-  a.href     = dataUrl;
-  a.download = filename;
-  a.style.display = 'none';
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => document.body.removeChild(a), 500);
+function downloadQR() {
+  setTimeout(() => {
+    const dataUrl = getQRDataUrl();
+
+    if (!dataUrl) {
+      alert('QR code not ready yet. Please wait and try again.');
+      return;
+    }
+
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    if (isMobile) {
+      // ✅ Mobile: open image in new tab — user long-presses to save
+      const win = window.open('', '_blank');
+      win.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Save QR Code</title>
+          <style>
+            body {
+              margin: 0;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              min-height: 100vh;
+              background: #f5f5f5;
+              font-family: Arial, sans-serif;
+              padding: 20px;
+              box-sizing: border-box;
+            }
+            img { width: 300px; height: 300px; border: 1px solid #ccc; }
+            p {
+              margin-top: 20px;
+              font-size: 16px;
+              color: #333;
+              text-align: center;
+            }
+          </style>
+        </head>
+        <body>
+          <img src="${dataUrl}" alt="QR Code"/>
+          <p>Press and hold the image,<br>then tap <strong>"Save Image"</strong></p>
+        </body>
+        </html>
+      `);
+      win.document.close();
+
+    } else {
+      // ✅ Desktop: normal download
+      const a = document.createElement('a');
+      a.href     = dataUrl;
+      a.download = `QR_${student_id || 'student'}.png`;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => document.body.removeChild(a), 500);
+    }
+
+  }, 300);
 }
