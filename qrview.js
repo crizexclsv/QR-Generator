@@ -26,8 +26,6 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('info').innerHTML = displayLines.join('<br>');
-
-  // ✅ FIX: Wire up the button by its ID here, inside DOMContentLoaded
   document.getElementById('download').addEventListener('click', downloadQR);
 });
 
@@ -40,15 +38,8 @@ function downloadQR() {
       const offscreen = document.createElement('canvas');
       offscreen.width  = canvas.width;
       offscreen.height = canvas.height;
-      const ctx = offscreen.getContext('2d');
-      ctx.drawImage(canvas, 0, 0);
-
-      offscreen.toBlob((blob) => {
-        if (!blob) { alert('Download failed: could not generate image.'); return; }
-        const url = URL.createObjectURL(blob);
-        triggerDownload(url, `QR_${student_id || 'student'}.png`);
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
-      }, 'image/png');
+      offscreen.getContext('2d').drawImage(canvas, 0, 0);
+      triggerDownload(offscreen.toDataURL('image/png'), `QR_${student_id || 'student'}.png`);
 
     } else if (img && img.src) {
       const offscreen = document.createElement('canvas');
@@ -60,25 +51,21 @@ function downloadQR() {
       tempImg.crossOrigin = 'anonymous';
       tempImg.onload = () => {
         ctx.drawImage(tempImg, 0, 0, 300, 300);
-        offscreen.toBlob((blob) => {
-          if (!blob) { alert('Download failed: could not generate image.'); return; }
-          const url = URL.createObjectURL(blob);
-          triggerDownload(url, `QR_${student_id || 'student'}.png`);
-          setTimeout(() => URL.revokeObjectURL(url), 2000);
-        }, 'image/png');
+        triggerDownload(offscreen.toDataURL('image/png'), `QR_${student_id || 'student'}.png`);
       };
-      tempImg.onerror = () => alert('Download failed: image could not be loaded.');
+      tempImg.onerror = () => alert('Download failed.');
       tempImg.src = img.src;
 
     } else {
-      alert('QR code not ready yet. Please wait a moment and try again.');
+      alert('QR code not ready yet. Please wait and try again.');
     }
   }, 300);
 }
 
-function triggerDownload(url, filename) {
+//  One trigger Download only
+function triggerDownload(dataUrl, filename) {
   const a = document.createElement('a');
-  a.href     = url;
+  a.href     = dataUrl;
   a.download = filename;
   a.style.display = 'none';
   document.body.appendChild(a);
