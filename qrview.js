@@ -1,3 +1,27 @@
+// Detect in-app browser (Messenger, Facebook, Instagram, etc.)
+function isInAppBrowser() {
+  const ua = navigator.userAgent || '';
+  return /FBAN|FBAV|Instagram|Messenger|LinkedInApp|Twitter|Line|WhatsApp|Snapchat|TikTok/i.test(ua);
+}
+
+// Showing banner if inside WebView
+if (isInAppBrowser()) {
+  const banner = document.createElement('div');
+  banner.style.cssText = `
+    position: fixed; top: 0; left: 0; right: 0;
+    background: #ff6b35; color: white;
+    padding: 14px 16px; font-size: 15px;
+    text-align: center; z-index: 9999;
+    line-height: 1.5; font-family: Arial, sans-serif;
+  `;
+  banner.innerHTML = `
+    ⚠️ To download the QR code, open this page in your browser.<br>
+    <strong>Tap the 3-dot menu (⋮) → "Open in Chrome"</strong>
+  `;
+  document.body.prepend(banner);
+}
+
+
 const urlParams = new URLSearchParams(window.location.search);
 const student_id = decodeURIComponent(urlParams.get('student_id') || '');
 const name       = decodeURIComponent(urlParams.get('name')       || '');
@@ -56,7 +80,7 @@ function dataUrlToBlob(dataUrl) {
 }
 
 function showIOSModal(dataUrl) {
-  // ✅ iOS: show image overlay on same page — user holds to save
+  // For IOS: show image overlay on same page — user holds to save
   const overlay = document.createElement('div');
   overlay.id = 'ios-overlay';
   overlay.style.cssText = `
@@ -97,11 +121,11 @@ function downloadQR() {
     const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
     if (isIOS) {
-      // ✅ iOS Safari — show modal overlay with save instructions
+      // For IOS Safari — show modal overlay with save instructions
       showIOSModal(dataUrl);
 
     } else {
-      // ✅ Android Chrome + Desktop — blob URL download
+      // For Android Chrome + Desktop — blob URL download
       const blob = dataUrlToBlob(dataUrl);
       const blobUrl = URL.createObjectURL(blob);
       const a = document.createElement('a');
