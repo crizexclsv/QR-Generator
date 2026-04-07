@@ -56,15 +56,42 @@ window.addEventListener('DOMContentLoaded', () => {
 function getQRDataUrl() {
   const canvas = qrContainer.querySelector('canvas');
   const img    = qrContainer.querySelector('img');
+  
   if (canvas) {
+    const padding = 20; // ✅ White border size in pixels
     const offscreen = document.createElement('canvas');
-    offscreen.width  = canvas.width;
-    offscreen.height = canvas.height;
-    offscreen.getContext('2d').drawImage(canvas, 0, 0);
+    offscreen.width  = canvas.width  + padding * 2;
+    offscreen.height = canvas.height + padding * 2;
+    
+    const ctx = offscreen.getContext('2d');
+    ctx.fillStyle = '#ffffff';           // ✅ Fill entire canvas white first
+    ctx.fillRect(0, 0, offscreen.width, offscreen.height);
+    ctx.drawImage(canvas, padding, padding); // ✅ Draw QR offset by padding
+    
     return offscreen.toDataURL('image/png');
+
   } else if (img && img.src) {
-    return img.src;
+    // ✅ Handle img fallback (used in some browsers)
+    return new Promise((resolve) => {
+      const tempImg = new Image();
+      tempImg.crossOrigin = 'anonymous';
+      tempImg.onload = () => {
+        const padding = 20;
+        const offscreen = document.createElement('canvas');
+        offscreen.width  = tempImg.width  + padding * 2;
+        offscreen.height = tempImg.height + padding * 2;
+
+        const ctx = offscreen.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, offscreen.width, offscreen.height);
+        ctx.drawImage(tempImg, padding, padding);
+
+        resolve(offscreen.toDataURL('image/png'));
+      };
+      tempImg.src = img.src;
+    });
   }
+
   return null;
 }
 
