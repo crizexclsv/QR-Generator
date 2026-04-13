@@ -1,21 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR Code Viewer</title>
-    <link rel="stylesheet" href="qrview.css">
-    <script src="qrcode.min.js"></script>
-    <script src="qrview.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student QR Code</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link href="qrview.css" rel="stylesheet"/>
 </head>
 <body>
-    <div class="container">
-        <h1>Your QR Code</h1>
-        <h3>Please check the info before proceeding to download the QR code</h3>
-        <div id="qrcode"></div>
-        <div id="info" class="info"></div>
-        <button id="download">Download QR Code</button>
-        <button class="back" onclick="window.close()">Close</button>
+
+  <div id="inapp-banner">
+    To download the QR code, open this page in your browser.<br>
+    <strong>Tap ⋮ → "Open in Chrome"</strong>
+  </div>
+
+  <div class="card">
+
+    <div class="school-header">
+      <div class="school-name">Student QR Code</div>
+      <div class="page-title">QR Code — Scan to verify</div>
     </div>
+
+    <div id="qr-wrapper">
+      <div id="qrcode"></div>
+    </div>
+
+    <table class="info-table">
+      <tbody id="info-body"></tbody>
+    </table>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-download">Download</button>
+      <button class="btn btn-secondary" id="btn-back">Back</button>
+    </div>
+  </div>
+
+  <!-- iOS overlay — hidden until triggered -->
+  <div id="ios-overlay">
+    <img id="ios-img" src="" alt="QR Code"/>
+    <p><strong>Press and hold</strong> the image,<br>then tap <strong>"Save to Photos"</strong></p>
+    <button id="ios-close">Close</button>
+  </div>
+  <script src="qrcode.min.js"></script>
+  <script src="qrview.js"></script>
+
 </body>
 </html>

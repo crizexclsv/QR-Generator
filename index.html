@@ -1,30 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AMACC Auto QR Code Generator</title>
-    <link rel="stylesheet" href="qrcodegenerator.css">
-    <script src="qrcodegenerator.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student QR Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="qrcodegenerator.css" />
 </head>
-    <body>
-    <div class="container">
-        <h1>AMACC Auto QR Code Generator</h1>
-        <form id="qrForm">
-<label for="student_id">Student ID:</label>
-<input type="text" id="student_id" placeholder="e.g.,  2400012345" required>
+<body>
+  <div class="card">
+    <h1>Student ID<br>QR Code</h1>
+    <p class="subtitle">Fill in student details to generate a print-ready QR code</p>
 
-            <label for="name">Name:</label>
-            <input type="text" id="name" placeholder="e.g., John Doe" required>
+    <form id="qrForm">
+      <div class="field">
+        <label>Student ID</label>
+        <input type="text" id="student_id" placeholder="e.g. 2024-00123" required />
+      </div>
 
-            <label for="grade">Grade:</label>
-            <input type="text" id="grade" placeholder="e.g., 11" required>
+      <div class="field">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="e.g. Juan Dela Cruz" required />
+      </div>
 
-            <label for="strand">Strand:</label>
-            <input type="text" id="strand" placeholder="e.g., ICT " required>
+      <div class="row">
+        <div class="field">
+          <label>Grade Level</label>
+          <select id="grade" required>
+            <option value="" disabled selected>Select</option>
+            <option value="Grade 11">Grade 11</option>
+            <option value="Grade 12">Grade 12</option>
+          </select>
+        </div>
 
-            <button type="submit">Generate QR Code</button>
-        </form>
-    </div>
+        <div class="field">
+          <label>Strand</label>
+          <select id="strand" required>
+            <option value="" disabled selected>Select</option>
+            <option value="STEM">STEM</option>
+            <option value="ABM">ABM</option>
+            <option value="HUMSS">HUMSS</option>
+            <option value="GAS">GAS</option>
+            <option value="TVL">ICT</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit">GENERATE QR CODE</button>
+    </form>
+  </div>
+
+  <script src="qrcodegenerator.js"></script>
 </body>
 </html>

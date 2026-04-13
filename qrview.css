@@ -1,62 +1,225 @@
- body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            background: linear-gradient(135deg, #e97777 0%, #db1212 100%);
-            padding: 20px;
-        }
-        .container {
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-            text-align: center;
-            max-width: 400px;
-        }
-        h1 {
-            color: #333;
-        }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        h3 {
-            color: #555;
-            margin-bottom: 20px;
-        }
+:root {
+  --accent: #4fffb0;
+  --accent2: #00cfff;
+  --text: #1a1a1a;
+  --muted: #666;
+  --radius: 14px;
+}
 
-        #qrcode {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0px 0;
-        }
-        .info {
-            background-color: #e7f3ff;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 20px 0;
-            font-family: monospace;
-            white-space: pre-wrap;
-            text-align: left;
-        }
-        button {
-            background-color: #2196F3;
-            color: white;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        button:hover {
-            background-color: #1976D2;
-        }
-        .back {
-            background-color: #4CAF50;
-            margin-top: 10px;
-        }
-        .back:hover {
-            background-color: #45a049;
-        }
+body {
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(to right, #5e0205d5 10%, #da141ad5 50%, #e2dada 100%);
+}
+
+/* ── In-app browser banner ── */
+#inapp-banner {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: #ff6b35;
+  color: #fff;
+  padding: 14px 16px;
+  font-size: 14px;
+  text-align: center;
+  z-index: 9999;
+  line-height: 1.5;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 36px 48px;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  text-align: center;
+}
+
+/* ── School header ── */
+.school-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.school-name {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #8a0005;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page-title {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── QR box ── */
+#qr-wrapper {
+  display: inline-block;
+  background: #fff;
+  border: 2px solid #e8e8e8;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 0 auto 20px;
+}
+
+#qrcode {
+  display: block;
+  line-height: 0;
+}
+
+#qrcode canvas, #qrcode img {
+  display: block;
+  width: 280px !important;
+  height: 280px !important;
+  image-rendering: pixelated;
+}
+
+/* ── Info table ── */
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+.info-table tr {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.info-table tr:last-child {
+  border-bottom: none;
+}
+
+.info-table td {
+  padding: 9px 4px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.info-table .label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+  width: 36%;
+  white-space: nowrap;
+}
+
+.info-table .value {
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+
+/* ── Buttons ── */
+.btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1;
+  padding: 13px 10px;
+  border-radius: 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: linear-gradient(135deg, #8a0005, #da141a);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(218,20,26,0.35);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: #f5f5f5;
+  color: #444;
+  border: 1px solid #e0e0e0;
+}
+
+.btn-secondary:hover {
+  background: #ececec;
+  transform: translateY(-1px);
+}
+
+/* ── Print hint ── */
+.print-hint {
+  margin-top: 14px;
+  font-size: 11px;
+  color: #aaa;
+  font-family: 'Space Mono', monospace;
+  line-height: 1.6;
+}
+
+.print-hint span { color: #da141a; }
+
+/* ── iOS Overlay ── */
+#ios-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 32px;
+  text-align: center;
+}
+
+#ios-overlay.visible { display: flex; }
+
+#ios-overlay img {
+  width: 240px;
+  height: 240px;
+  border-radius: 16px;
+  border: 3px solid rgba(255,255,255,0.15);
+}
+
+#ios-overlay p {
+  color: #fff;
+  font-size: 15px;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+#ios-close {
+  margin-top: 20px;
+  padding: 12px 36px;
+  background: #fff;
+  color: #111;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
